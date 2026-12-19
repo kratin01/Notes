@@ -1,19 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="Notes.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
-    <title>Document</title>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes · Markdown notebook</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="Notes.css">
 </head>
-
 <body>
-    <button class="add" id="add"><i class="fas fa-plus"></i> Add Note</button>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/1.1.1/marked.min.js"></script>
-    <script src="Notes.js"></script>
+  <header><h1>Notes</h1><button id="add">+ Add note</button></header>
+  <p id="status" role="status">Saved in this browser</p>
+  <main></main>
+  <template>
+    <article>
+      <div class="tools"><button class="edit">Preview</button><button class="del">Delete</button></div>
+      <textarea aria-label="Note text" placeholder="Start writing… Markdown is supported."></textarea>
+      <div class="preview" hidden></div>
+    </article>
+  </template>
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="Notes.js"></script>
 </body>
-
 </html>
